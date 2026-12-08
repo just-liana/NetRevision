@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Labs NetRevision : hyperviseur de machines virtuelles et éditeur web avec aperçu en direct.">
+<title>Labs — NetRevision</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Georama:wdth,wght@62.5..150,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar" aria-label="Navigation principale">
+
+    <a href="index.html" class="nav-logo">NetRevision</a>
+
+    <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="nav-links">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+        <li><a href="cours.html">COURS</a></li>
+        <li><a href="quizz.html">QUIZ</a></li>
+        <li><a href="labs.html" class="active-page" aria-current="page">LABS</a></li>
+        <li>
+            <button class="btn" type="button">SE CONNECTER</button>
+        </li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="page-hero">
+
+    <div class="hero-world" aria-hidden="true">🖥️</div>
+    <div class="hero-computer" aria-hidden="true">⌨️</div>
+    <div class="hero-rocket" aria-hidden="true">🧪</div>
+
+    <p class="hero-eyebrow">PASSE À LA PRATIQUE</p>
+
+    <h1>TES LABS<br><span>PRATIQUES.</span></h1>
+
+    <p class="hero-description">Crée des machines virtuelles et code ton site web.</p>
+
+</header>
+
+
+<!-- LABS -->
+
+<main class="library" id="labs">
+<div class="library-inner">
+
+    <section id="lab-home" aria-label="Choisis un lab">
+
+        <p class="divider-label">CHOISIS UN LAB</p>
+
+        <div class="lab-grid">
+
+            <a href="#virtual" class="lab-card lab-vm">
+                <div class="lab-visual" aria-hidden="true">
+                    <span class="lv-a">🖥️</span><span class="lv-b">🐧</span><span class="lv-c">🐳</span>
+                </div>
+                <h2>Virtual Lab</h2>
+                <p class="lab-tags">Virtualisation · VM · Réseau</p>
+            </a>
+
+            <a href="#studio" class="lab-card lab-web">
+                <div class="lab-visual" aria-hidden="true">
+                    <span class="lv-a">💻</span><span class="lv-b">⚙️</span><span class="lv-c">☁️</span>
+                </div>
+                <h2>Web Studio</h2>
+                <p class="lab-tags">Code · HTML · CSS · JS</p>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="panel" id="p-hv" hidden>
+        <a href="#" class="back-link lab-back">← Tous les labs</a>
+        <div class="panel-head"><h2>Virtual Lab</h2><p>CRÉE, CONFIGURE ET PILOTE TES MACHINES VIRTUELLES</p></div>
+        <div class="hv">
+            <aside class="hv-side" id="hv-tree" aria-label="Arborescence"></aside>
+            <div class="hv-main">
+                <div class="hv-bar">
+                    <button class="qbtn sm" id="hv-new" type="button">＋ Créer une VM</button>
+                    <span id="hv-actions"></span>
+                </div>
+                <p class="hv-msg" id="hv-msg" aria-live="polite"></p>
+                <div class="hv-body" id="hv-body"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="p-ide" hidden>
+        <a href="#" class="back-link lab-back">← Tous les labs</a>
+        <div class="panel-head"><h2>Web Studio</h2><p>CODE TON SITE ET VOIS LE RÉSULTAT EN DIRECT</p></div>
+        <div class="ide">
+            <div class="ide-top">
+                <i class="d r"></i><i class="d y"></i><i class="d g"></i>
+                <span>NetCode — mon-site</span>
+                <button class="qbtn sm alt" id="ide-reset" type="button">Réinitialiser</button>
+            </div>
+            <div class="ide-files" id="ide-files"></div>
+            <div class="ide-edit">
+                <div class="ide-tab" id="ide-tab"></div>
+                <div class="ide-code">
+                    <pre class="ide-gut" id="gut">1</pre>
+                    <textarea id="code" spellcheck="false" wrap="off" aria-label="Code"></textarea>
+                </div>
+            </div>
+            <div class="ide-prev">
+                <div class="ide-ph">APERÇU</div>
+                <iframe id="frame" sandbox="allow-scripts" title="Aperçu du site"></iframe>
+                <div class="ide-ph">CONSOLE</div>
+                <div class="ide-out" id="out"></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="bf-scene">
+
+        <svg class="bf-flames" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,300 V130 C30,110 70,70 45,8 C100,45 112,95 92,135 C86,152 100,168 128,166 C128,110 160,60 225,30 C212,90 250,118 292,146 C332,174 332,226 318,252 C336,236 360,196 402,186 C424,202 414,238 440,264 L1000,264 C1016,244 1004,214 1052,194 C1076,214 1084,240 1106,238 C1112,200 1134,150 1156,118 C1166,86 1182,62 1206,44 C1218,100 1262,128 1286,160 C1306,188 1300,232 1290,254 C1322,244 1334,160 1336,108 C1356,76 1384,36 1404,6 C1404,56 1440,96 1440,130 V300 Z"/>
+        </svg>
+
+        <svg class="bf-mascot" viewBox="0 0 400 330" aria-hidden="true">
+            <g class="wiggle">
+                <path class="solid" d="M200 20 C150 20 105 62 105 120 C105 160 128 182 142 208 C148 220 150 232 150 246 H250 C250 232 252 220 258 208 C272 182 295 160 295 120 C295 62 250 20 200 20 Z"/>
+                <path class="line" d="M165 262 H235 M175 284 H225"/>
+                <path class="line" d="M178 246 C170 215 160 190 185 170 C205 154 215 190 222 170 C230 150 220 140 215 128"/>
+                <path class="face" d="M150 132 Q168 118 186 132"/>
+                <path class="face" d="M214 132 Q232 118 250 132"/>
+                <path class="solid" d="M300 -10 L335 -10 L322 78 L305 78 Z" transform="rotate(14 318 34)"/>
+                <circle class="solid" cx="330" cy="108" r="14"/>
+            </g>
+            <g class="solid">
+                <path d="M70 262 L118 250 L128 296 L84 306 Z"/>
+                <path d="M282 250 L330 262 L316 306 L272 296 Z"/>
+            </g>
+        </svg>
+
+    </div>
+
+    <div class="bf-body">
+
+        <div class="bf-cols">
+
+            <nav class="bf-nav" aria-label="Navigation du pied de page">
+                <h2 class="bf-title">Navigation</h2>
+                <ul>
+                    <li><a href="cours.html">Cours</a></li>
+                    <li><a href="quizz.html">Quiz</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </nav>
+
+            <div class="bf-hi">
+                <h2 class="bf-title">On commence ?</h2>
+                <p>Prêt à passer à la vitesse supérieure ?</p>
+                <a href="cours.html" class="bf-pill">C'est parti !</a>
+            </div>
+
+            <div class="bf-side">
+                <div class="bf-social">
+                    <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8S13.5 14.6 13.5 16v5h-4V9.5Z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Threads" target="_blank" rel="noopener">@</a>
+                </div>
+                <p class="bf-copy">© 2026 NetRevision®</p>
+                <a href="#" class="bf-badge">Fait avec ♥ en France</a>
+            </div>
+
+        </div>
+
+        <svg class="bf-wordmark" viewBox="0 0 1000 172" role="img" aria-label="NetRevision">
+            <text x="0" y="168" font-size="228" textLength="1000" lengthAdjust="spacingAndGlyphs">NETREVISION</text>
+        </svg>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ---------- Menu hamburger ---------- */
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+function closeMenu() {
+    navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMenu();
+});
+
+
+const $ = s => document.querySelector(s);
+const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* Navigation entre les labs */
+function route() {
+    const k = location.hash.replace("#", "");
+    const lab = k === "virtual" || k === "studio";
+    $("#lab-home").hidden = lab;
+    $("#p-hv").hidden = k !== "virtual";
+    $("#p-ide").hidden = k !== "studio";
+    if (lab) $("#labs").scrollIntoView();
+}
+document.querySelectorAll(".lab-back").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    history.pushState("", document.title, location.pathname + location.search);
+    route();
+}));
+window.addEventListener("hashchange", route);
+route();
+
+
+/* =====================================
+   HYPERVISEUR
+===================================== */
+
+const OS = ["Debian 12", "Ubuntu Server 24.04", "Ubuntu Desktop 24.04", "Windows 11"];
+const NODE = { cores: 8, ram: 16384 };
+
+const saved = store.get("nr-vms", null);
+let vms = saved ? saved.vms : [{ id: 100, name: "debian-web", os: "Debian 12", cores: 2, ram: 2048, disk: 32, display: "console", status: "stopped", log: [] }];
+let next = saved ? saved.next : 101;
+let sel = null, view = "dc", tab = "sum", delArmed = false;
+
+const isWin = v => /Windows/.test(v.os);
+const prompt = v => isWin(v) ? "C:\\Users\\admin>" : "root@" + v.name + ":~#";
+const getVM = () => vms.find(v => v.id === sel);
+const used = () => vms.filter(v => v.status === "running").reduce((a, v) => ({ cores: a.cores + v.cores, ram: a.ram + v.ram }), { cores: 0, ram: 0 });
+const save = () => store.set("nr-vms", { vms, next });
+const msg = t => { $("#hv-msg").textContent = t || ""; };
+
+function opts(list, cur, fmt = x => x) { return list.map(x => `<option value="${x}" ${String(x) === String(cur) ? "selected" : ""}>${fmt(x)}</option>`).join(""); }
+
+function formHTML(v, label) {
+    const f = v || { name: "", os: OS[0], cores: 2, ram: 2048, disk: 32, display: "console" };
+    return `<div class="fld-grid" id="hv-form">
+        <label>Nom<input name="name" value="${f.name}" maxlength="20" placeholder="ex : srv-web"></label>
+        <label>Système<select name="os">${opts(OS, f.os)}</select></label>
+        <label>Cœurs CPU<input name="cores" type="number" min="1" max="8" value="${f.cores}"></label>
+        <label>RAM<select name="ram">${opts([512, 1024, 2048, 4096, 8192], f.ram, x => x + " Mo")}</select></label>
+        <label>Disque (Go)<input name="disk" type="number" min="4" max="200" value="${f.disk}"></label>
+        <label>Affichage<select name="display"><option value="console" ${f.display === "console" ? "selected" : ""}>Console texte</option><option value="graphic" ${f.display === "graphic" ? "selected" : ""}>Graphique</option></select></label>
+        <button class="qbtn" id="hv-ok" type="button">${label}</button>
+    </div>`;
+}
+
+function readForm() {
+    const g = n => $("#hv-form [name=" + n + "]").value;
+    return { name: g("name").trim(), os: g("os"), cores: Math.min(8, Math.max(1, +g("cores") || 1)), ram: +g("ram"), disk: Math.min(200, Math.max(4, +g("disk") || 4)), display: g("display") };
+}
+
+function runCmd(v, line) {
+    const [a, ...r] = line.trim().split(/\s+/);
+    const win = isWin(v);
+    switch (a) {
+        case "": return "";
+        case "help": return "Commandes : help, hostname, whoami, ip, ping <hôte>, free, df, ls, pwd, date, echo, clear";
+        case "hostname": return v.name;
+        case "whoami": return win ? "admin" : "root";
+        case "ip": return "eth0 : 192.168.1." + v.id + "/24 (UP)";
+        case "ping": return r[0] ? "PING " + r[0] + " : 4 paquets envoyés, 4 reçus, 0 % de perte, 12 ms en moyenne" : "usage : ping <hôte>";
+        case "free": return "Mémoire : " + v.ram + " Mo au total, " + Math.round(v.ram * .31) + " Mo utilisés";
+        case "df": return "/dev/sda1 : " + v.disk + " Go, " + Math.round(v.disk * .22) + " Go utilisés";
+        case "ls": return win ? "Documents  Images  Téléchargements" : "bin  etc  home  tmp  var";
+        case "pwd": return win ? "C:\\Users\\admin" : "/root";
+        case "date": return new Date().toLocaleString("fr-FR");
+        case "echo": return r.join(" ");
+        case "clear": v.log = []; return null;
+        default: return a + " : commande introuvable (tape help)";
+    }
+}
+
+function consoleHTML(v) {
+    if (v.status !== "running") return `<p class="hv-empty">⏹ La VM est arrêtée. Clique sur « Démarrer » pour ouvrir sa console.</p>`;
+    if (v.display === "console") return `<div class="termbox"><div class="term" id="term"></div><div class="term-in"><span>${prompt(v)}</span><input id="term-in" autocomplete="off" spellcheck="false" aria-label="Commande"></div></div>`;
+    const icons = [["📁", "Fichiers"], ["🌐", "Navigateur"], ["⚙️", "Paramètres"]];
+    return `<div class="desk ${isWin(v) ? "win11" : ""}" id="desk"><div class="icons">${icons.map((x, i) => `<button type="button" data-ico="${i}"><b>${x[0]}</b>${x[1]}</button>`).join("")}</div><div class="task"><span>${v.os}</span><span id="clock"></span></div></div>`;
+}
+
+function bodyHTML() {
+    if (view === "dc") {
+        const u = used();
+        return `<h3>🏢 Datacenter</h3><table class="hv-table">
+            <tr><td>Machines virtuelles</td><td>${vms.length} (${vms.filter(v => v.status === "running").length} en cours)</td></tr>
+            <tr><td>CPU utilisé</td><td>${u.cores} / ${NODE.cores} cœurs</td></tr>
+            <tr><td>RAM utilisée</td><td>${u.ram} / ${NODE.ram} Mo</td></tr></table>`;
+    }
+    if (view === "create") return `<h3>Créer une machine virtuelle</h3>` + formHTML(null, "Créer la VM");
+    const v = getVM();
+    const tabs = [["sum", "Résumé"], ["hw", "Matériel"], ["con", "Console"]].map(t => `<button type="button" class="${tab === t[0] ? "on" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("");
+    let inner = "";
+    if (tab === "sum") inner = `<table class="hv-table">
+        <tr><td>Nom</td><td>${v.name}</td></tr><tr><td>ID</td><td>${v.id}</td></tr>
+        <tr><td>Système</td><td>${v.os}</td></tr><tr><td>Statut</td><td>${v.status === "running" ? "🟢 en cours" : "⚪ arrêtée"}</td></tr>
+        <tr><td>CPU</td><td>${v.cores} cœur(s)</td></tr><tr><td>RAM</td><td>${v.ram} Mo</td></tr>
+        <tr><td>Disque</td><td>${v.disk} Go</td></tr><tr><td>Affichage</td><td>${v.display === "graphic" ? "Graphique" : "Console texte"}</td></tr>
+        <tr><td>Adresse IP</td><td>192.168.1.${v.id}</td></tr></table>`;
+    if (tab === "hw") inner = formHTML(v, "Enregistrer");
+    if (tab === "con") inner = consoleHTML(v);
+    return `<h3>VM ${v.id} (${v.name})</h3><div class="hv-tabs">${tabs}</div>${inner}`;
+}
+
+function render() {
+    const v = getVM();
+    $("#hv-tree").innerHTML = `<div class="hv-item ${view === "dc" ? "on" : ""}" data-go="dc">🏢 Datacenter</div><div class="hv-item sub">🖥️ pve-node</div>` +
+        vms.map(x => `<div class="hv-item sub2 ${view === "vm" && sel === x.id ? "on" : ""}" data-vm="${x.id}"><i class="dot ${x.status}"></i>${x.id} (${x.name})</div>`).join("");
+    $("#hv-actions").innerHTML = view === "vm" && v
+        ? `<button class="qbtn sm alt" data-act="start" type="button">▶ Démarrer</button><button class="qbtn sm alt" data-act="stop" type="button">⏹ Arrêter</button><button class="qbtn sm" data-act="del" type="button">${delArmed ? "Confirmer la suppression ?" : "🗑 Supprimer"}</button>` : "";
+    $("#hv-body").innerHTML = bodyHTML();
+    if (view === "vm" && tab === "con" && v.status === "running") {
+        if (v.display === "console") {
+            const term = $("#term"), inp = $("#term-in");
+            const draw = () => { term.textContent = v.log.join("\n"); term.scrollTop = term.scrollHeight; };
+            draw(); inp.focus();
+            inp.onkeydown = e => {
+                if (e.key !== "Enter") return;
+                v.log.push(prompt(v) + " " + inp.value);
+                const o = runCmd(v, inp.value);
+                if (o) v.log.push(o);
+                inp.value = ""; draw();
+            };
+        } else {
+            const clock = () => { const c = $("#clock"); if (c) c.textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
+            clock();
+            $("#desk").onclick = e => {
+                const b = e.target.closest("[data-ico]");
+                if (e.target.matches(".win header button")) { e.target.closest(".win").remove(); return; }
+                if (!b) return;
+                const t = [["📁 Fichiers", "Documents, Images, Téléchargements"], ["🌐 Navigateur", "Connecté à 192.168.1." + v.id + ". Accès Internet simulé."], ["⚙️ Paramètres", v.os + " · " + v.cores + " cœur(s) · " + v.ram + " Mo de RAM · " + v.disk + " Go"]][+b.dataset.ico];
+                document.querySelectorAll(".win").forEach(w => w.remove());
+                $("#desk").insertAdjacentHTML("beforeend", `<div class="win"><header>${t[0]}<button type="button" aria-label="Fermer">✕</button></header><p>${t[1]}</p></div>`);
+            };
+        }
+    }
+}
+
+$("#hv-tree").onclick = e => {
+    const vm = e.target.closest("[data-vm]"), go = e.target.closest("[data-go]");
+    if (vm) { sel = +vm.dataset.vm; view = "vm"; tab = "sum"; }
+    else if (go) { view = "dc"; sel = null; }
+    else return;
+    delArmed = false; msg(""); render();
+};
+
+$("#hv-new").onclick = () => { view = "create"; sel = null; msg(""); render(); };
+
+$("#hv-actions").onclick = e => {
+    const act = e.target.dataset.act, v = getVM();
+    if (!act || !v) return;
+    if (act === "start") {
+        const u = used();
+        if (v.status === "running") msg("Cette VM est déjà démarrée.");
+        else if (u.ram + v.ram > NODE.ram || u.cores + v.cores > NODE.cores) msg("❌ Ressources insuffisantes sur le nœud (8 cœurs, 16 Go de RAM).");
+        else {
+            v.status = "running";
+            v.log = ["[ OK ] Démarrage de " + v.os, "[ OK ] Réseau eth0 : 192.168.1." + v.id, "[ OK ] Système prêt.", "Tape « help » pour la liste des commandes.", ""];
+            msg("✅ VM " + v.id + " démarrée."); tab = "con";
+        }
+    }
+    if (act === "stop") { v.status = "stopped"; v.log = []; msg("⏹ VM " + v.id + " arrêtée."); }
+    if (act === "del") {
+        if (!delArmed) { delArmed = true; render(); return; }
+        vms = vms.filter(x => x.id !== v.id); sel = null; view = "dc"; msg("🗑 VM supprimée.");
+    }
+    delArmed = false; save(); render();
+};
+
+$("#hv-body").onclick = e => {
+    const t = e.target.closest("[data-tab]");
+    if (t) { tab = t.dataset.tab; render(); return; }
+    if (e.target.id !== "hv-ok") return;
+    const f = readForm();
+    if (!/^[a-z0-9-]{2,20}$/i.test(f.name)) { msg("❌ Nom invalide : 2 à 20 caractères (lettres, chiffres, tirets)."); return; }
+    if (view === "create") {
+        const v = { id: next++, ...f, status: "stopped", log: [] };
+        vms.push(v); sel = v.id; view = "vm"; tab = "sum"; msg("✅ VM " + v.id + " créée. Démarre-la pour ouvrir sa console.");
+    } else {
+        Object.assign(getVM(), f); msg("✅ Configuration enregistrée.");
+    }
+    save(); render();
+};
+
+render();
+
+
+/* =====================================
+   ÉDITEUR WEB
+===================================== */
+
+const START = {
+    "index.html": '<h1>Ma première page</h1>\n<p>Modifie le code à gauche.</p>\n<button id="b">Clique-moi</button>\n<p id="o"></p>',
+    "style.css": 'body {\n  font-family: sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\nh1 { color: #006663; }\n\nbutton {\n  padding: 8px 20px;\n  border-radius: 20px;\n  border: 2px solid #171719;\n  background: #a3ffa3;\n  font-weight: bold;\n}',
+    "script.js": 'let n = 0;\n\ndocument.getElementById("b").onclick = () => {\n  n++;\n  document.getElementById("o").textContent = "Clics : " + n;\n  console.log("clic n°" + n);\n};'
+};
+const ICON = { "index.html": "🌐", "style.css": "🎨", "script.js": "📜" };
+const BRIDGE = 'window.onerror=function(m){parent.postMessage({k:"err",t:String(m)},"*")};["log","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){parent.postMessage({k:k==="log"?"log":"err",t:[].slice.call(arguments).join(" ")},"*");o.apply(console,arguments)}});';
+
+let files = Object.assign({}, START, store.get("nr-files", {}));
+let cur = "index.html", timer = null;
+
+function gutter() { $("#gut").textContent = files[cur].split("\n").map((_, i) => i + 1).join("\n"); }
+
+function preview() {
+    $("#out").textContent = "";
+    $("#frame").srcdoc = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>" + files["style.css"] + "</style></head><body>" + files["index.html"] +
+        "<script>" + BRIDGE + "</scr" + "ipt><script>" + files["script.js"] + "</scr" + "ipt></body></html>";
+}
+
+function openFile(f) {
+    cur = f;
+    $("#ide-files").innerHTML = Object.keys(files).map(n => `<button class="ide-f ${n === cur ? "on" : ""}" data-f="${n}" type="button">${ICON[n]} ${n}</button>`).join("");
+    $("#ide-tab").textContent = cur;
+    $("#code").value = files[cur];
+    gutter();
+}
+
+$("#ide-files").onclick = e => { const b = e.target.closest("[data-f]"); if (b) openFile(b.dataset.f); };
+
+$("#code").addEventListener("input", e => {
+    files[cur] = e.target.value; gutter(); store.set("nr-files", files);
+    clearTimeout(timer); timer = setTimeout(preview, 400);
+});
+
+$("#code").addEventListener("scroll", e => { $("#gut").scrollTop = e.target.scrollTop; });
+
+$("#code").addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    e.preventDefault();
+    const t = e.target, s = t.selectionStart;
+    t.value = t.value.slice(0, s) + "  " + t.value.slice(t.selectionEnd);
+    t.selectionStart = t.selectionEnd = s + 2;
+    t.dispatchEvent(new Event("input"));
+});
+
+window.addEventListener("message", e => {
+    if (e.source !== $("#frame").contentWindow || !e.data) return;
+    const out = $("#out"), line = document.createElement("div");
+    if (e.data.k === "err") line.className = "err";
+    line.textContent = (e.data.k === "err" ? "✖ " : "› ") + e.data.t;
+    out.appendChild(line); out.scrollTop = out.scrollHeight;
+});
+
+$("#ide-reset").onclick = () => { files = Object.assign({}, START); store.set("nr-files", files); openFile("index.html"); preview(); };
+
+openFile("index.html"); preview();
+
+</script>
+
+</body>
+</html>
